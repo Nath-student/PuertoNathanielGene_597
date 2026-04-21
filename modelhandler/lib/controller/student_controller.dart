@@ -1,96 +1,96 @@
-import 'package:modelhandler/model/student.dart';
-import 'package:supabase_flutter/supabase_flutter.dart';
+// import 'package:modelhandler/model/student.dart';
+// import 'package:supabase_flutter/supabase_flutter.dart';
 
 
 
  
 
-class StudentController {
+// class StudentController {
 
-  final supabase = Supabase.instance.client;
-
- 
-
-  Future<List<Student>> getStudents() async {
-
-    final data = await supabase.from('students').select();
-
-    return data.map((item) => Student.fromMap(item)).toList();
-
-  }
+//   final supabase = Supabase.instance.client;
 
  
 
-  Future<void> addStudent(Student student) async {
+//   Future<List<Student>> getStudents() async {
 
-    await supabase.from('students').insert(student.toMap());
+//     final data = await supabase.from('students').select();
 
-  }
+//     return data.map((item) => Student.fromMap(item)).toList();
 
- 
-
-  Future<void> deleteStudent(int id) async {
-
-    await supabase.from('students').delete().eq('id', id);
-
-  }
+//   }
 
  
 
-  // TO DO: Filter students by name (case-insensitive search)
+//   Future<void> addStudent(Student student) async {
 
-  // If query is empty, return all students
+//     await supabase.from('students').insert(student.toMap());
 
-  // Hint: Use .where() and .contains()
-
-  List<Student> searchStudents(List<Student> students, String query) {
-
-    // YOUR CODE HERE
-
-  }
+//   }
 
  
 
-  // TO DO: Calculate the class average
+//   Future<void> deleteStudent(int id) async {
 
-  // Sum all student averages and divide by total students
+//     await supabase.from('students').delete().eq('id', id);
 
-  // Return 0 if list is empty
-
-  double getClassAverage(List<Student> students) {
-
-    // YOUR CODE HERE
-
-  }
+//   }
 
  
 
-  // Count students who passed
+//   // TO DO: Filter students by name (case-insensitive search)
 
-  int countPassed(List<Student> students) {
+//   // If query is empty, return all students
 
-    int count = 0;
+//   // Hint: Use .where() and .contains()
 
-    for (var student in students) {
+//   List<Student> searchStudents(List<Student> students, String query) {
 
-      if (student.status == 'Passed') count++;
+//     // YOUR CODE HERE
 
-    }
-
-    return count;
-
-  }
+//   }
 
  
 
-  // TO DO: Count students who failed
+//   // TO DO: Calculate the class average
 
-  // Similar to countPassed but check for 'Failed' status
+//   // Sum all student averages and divide by total students
 
-  int countFailed(List<Student> students) {
+//   // Return 0 if list is empty
 
-    // YOUR CODE HERE
+//   double getClassAverage(List<Student> students) {
 
-  }
+//     // YOUR CODE HERE
 
-}
+//   }
+
+ 
+
+//   // Count students who passed
+
+//   int countPassed(List<Student> students) {
+
+//     int count = 0;
+
+//     for (var student in students) {
+
+//       if (student.status == 'Passed') count++;
+
+//     }
+
+//     return count;
+
+//   }
+
+ 
+
+//   // TO DO: Count students who failed
+
+//   // Similar to countPassed but check for 'Failed' status
+
+//   int countFailed(List<Student> students) {
+
+//     // YOUR CODE HERE
+
+//   }
+
+// }
